@@ -16,6 +16,8 @@ Three focused web brands operated by one company.
 
 **NG Labs brand and editorial website** — a distinct brand site with service explanations, original portal and integration guides, and reusable planning material. An own-brand project of North Growth Lab LLC, not an external client commission. [Explore the site](https://nglabs.cc/).
 
+![NG Labs implemented first-party website](assets/ng-labs-home.jpg)
+
 We collaborate remotely. No staffed regional offices or independent teams are implied by the three brands.
 
 Project contact: **hello@northgrowthlab.com**. Leave credentials and private customer records out of the initial message.
