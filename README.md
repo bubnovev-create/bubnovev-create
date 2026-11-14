@@ -1,0 +1,21 @@
+# North Growth Lab LLC
+
+Three focused web brands operated by one company.
+
+| Brand | Work | Website |
+|---|---|---|
+| **North Growth Lab** | Business websites and website redesign | [northgrowthlab.com](https://www.northgrowthlab.com/) |
+| **NGL Studio** | Creative websites, motion,3D and WebGL | [nglabstudio.com](https://nglabstudio.com/) |
+| **NG Labs** | Web applications, client portals and scoped integrations | [nglabs.cc](https://nglabs.cc/) |
+
+## Public resources
+
+[NG Labs Workflow Briefs](https://github.com/bubnovev-create/ng-labs-workflow-briefs) — original templates for defining a useful workflow, role boundaries, integration recovery and product handover. These are planning aids, not a client implementation or certification.
+
+## Implemented first-party work
+
+**NG Labs brand and editorial website** — a distinct brand site with service explanations, original portal and integration guides, and reusable planning material. An own-brand project of North Growth Lab LLC, not an external client commission. [Explore the site](https://nglabs.cc/).
+
+We collaborate remotely. No staffed regional offices or independent teams are implied by the three brands.
+
+Project contact: **hello@northgrowthlab.com**. Leave credentials and private customer records out of the initial message.
