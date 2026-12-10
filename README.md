@@ -10,6 +10,8 @@ Three focused web brands operated by one company.
 
 ## Public resources
 
+[North Growth Lab redesign handover check](north-growth-lab/redesign-handover/README.md) traces an old service bookmark through our public site to the enquiry page. Includes a runnable check and a phone walkthrough.
+
 [NG Labs Workflow Briefs](https://github.com/bubnovev-create/ng-labs-workflow-briefs) — original templates for defining a useful workflow, role boundaries, integration recovery and product handover. These are planning aids, not a client implementation or certification.
 
 ## Implemented first-party work
