@@ -33,3 +33,7 @@ Run `python3 check.py catalog.csv corrected.csv` for the [matching example](corr
 For a scoped review, bring a public product URL, three sample variants and the name of the system that owns the cart. Choose **Discuss your WebGL integration** on the [NGL Studio WebGL development page](https://nglabstudio.com/webgl-development/?utm_source=github&utm_medium=referral&utm_campaign=studio_variant_qa_20261214). Keep credentials and customer data out of the brief.
 
 NGL Studio is a brand of North Growth Lab LLC.
+
+## Before you sign
+
+[Compare per-SKU quotes](quote.md) with the same sample catalogue and a fourth product. Run `python3 quote.py` to see the cost of reusing a finish versus building a new model.
