@@ -37,3 +37,5 @@ NGL Studio is a brand of North Growth Lab LLC.
 ## Before you sign
 
 [Compare per-SKU quotes](quote.md) with the same sample catalogue and a fourth product. Run `python3 quote.py` to see the cost of reusing a finish versus building a new model.
+
+[Compare viewer hosting plans](peak-month.md) using twelve monthly counts. See how one holiday sale can reverse the cheaper quote.
