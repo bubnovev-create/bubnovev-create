@@ -1,0 +1,7 @@
+work,scope,frequency,A,B
+Design and build,required,once,4200,5400
+Move old articles,required,once,900,0
+Map old URLs and test forms,required,once,450,0
+Hosting and maintenance,required,monthly,95,85
+Extra case study layout,optional,once,400,650
+Analytics review,optional,monthly,75,40

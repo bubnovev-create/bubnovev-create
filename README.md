@@ -10,6 +10,10 @@ Three focused web brands operated by one company.
 
 ## Public resources
 
+[Website redesign quote comparison](north-growth-lab/redesign-quotes/README.md) compares the same scope across two proposals, separates options and flags unpriced work.
+
+[3D viewer or video](ngl-studio/media-budget/README.md) estimates how much product media a shop transfers before and after a shopper opens it.
+
 [NGL Studio 3D product viewer acceptance check](ngl-studio/variant-check/README.md) compares the selected product with its model, finish, fallback image, dimensions and cart SKU. Includes two sample walkthroughs and a local Python checker.
 
 [North Growth Lab redesign handover check](north-growth-lab/redesign-handover/README.md) traces an old service bookmark through our public site to the enquiry page. Includes a runnable check and a phone walkthrough.
