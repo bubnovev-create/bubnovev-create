@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D viewer quotes · Model review | NGL Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1040px;padding:clamp(16px,4vw,44px);background:#f2f2ec;color:#202e2c;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #afbbb5;padding-bottom:16px}
+small,header,footer{font-size:13px}header strong{letter-spacing:-.025em;font-size:16px}
+header span,.tag{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+h1{font-size:clamp(29px,4.4vw,47px);line-height:1.07;letter-spacing:-.042em;margin:28px 0 12px;max-width:21em}
+p{margin:0 0 18px;max-width:71ch}h2{font-size:21px;line-height:1.16;letter-spacing:-.025em;margin:0 0 18px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0}
+section{border-radius:17px;background:white;padding:clamp(16px,3vw,30px);min-width:0}
+.dark{background:#102f2e;color:white}
+.dark small{color:#c4dbd5;display:block}.dark h2{margin:9px 0 20px;font-size:clamp(23px,3vw,32px);overflow-wrap:anywhere}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label,th,td:first-child{font-weight:560;font-size:14px}
+input,select,button{font:inherit;color:inherit;border-radius:7px;border:1px solid #b4c0b9;padding:9px;background:white;min-height:44px;min-width:0}
+input{display:block;font-size:16px;font-weight:500;width:100%;font-variant-numeric:tabular-nums;margin:5px 0;background:#fafbf9;border:1px solid #a1b3ab}
+input:invalid{border-color:#99392c;background:#fff4ec}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #0576bd;outline-offset:2px}
+input[type=range]{display:block;accent-color:#057963;padding:0;margin:1px 0;cursor:pointer}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin:0 0 16px}td,th{padding:3px;text-align:left}td:first-child,th:first-child{width:35%;padding-left:0}
+th{vertical-align:bottom}.tools{justify-content:flex-start;font-size:14px}button{cursor:pointer}button:hover{background:#edf6ef}
+.bar{height:9px;border-radius:4px;background:#395653;margin:9px 0 20px}
+.bar i{display:block;background:#c9fa83;border-radius:inherit;height:100%}#barB{background:#8fdaff}
+.line strong{font-size:20px;overflow-wrap:anywhere}.result{border-top:1px solid #49615f;margin:22px 0 15px;padding-top:18px}
+.tag{color:#c9fa83}#problem{color:#ffd6b7}ol{padding-left:21px}li{margin:9px 0}
+a{color:#045a50;font-weight:650;text-underline-offset:3px}
+footer{margin-top:24px;border-top:1px solid #afbbb5;padding:16px 0}
+@media(max-width:760px){main{grid-template-columns:1fr}.fields{gap:8px}header{gap:5px}td input{padding:7px 4px}td:first-child{font-size:13px}}
+@media print{body{padding:0;font-size:12px;background:white}.dark,.dark small,.tag{color:black;background:white}section,.dark{border:1px solid #999;padding:12px}main{grid-template-columns:1fr 1fr;gap:8px}input{padding:3px;border:0;min-height:20px}.tools,button,input[type=range],.bar{display:none}h1{font-size:26px}header,footer{font-size:11px}section{break-inside:avoid}}
+</style>
+<header><strong>NGL STUDIO</strong><span>Buying a 3D product viewer</span></header>
+<h1>How many models need rebuilding?</h1>
+<p>A low setup fee can look less attractive after a supplier opens your files. Compare two quotes for the same catalogue and find the first file that changes the decision.</p>
+<noscript>This worksheet requires JavaScript. With the example rates below, A costs $16,700 and B costs $16,800 at five rebuilds. At six, A costs $17,360 and B costs $17,160.</noscript>
+<main>
+<section>
+<h2>Your catalogue</h2>
+<div class="fields">
+<label>Distinct models<input type="number" min="1" max="10000" step="1" id="count" value="30" required></label>
+<label>Need rebuilding<input type="number" min="0" max="30" step="1" id="redo" value="5" required></label>
+</div>
+<input aria-label="Change the number of rebuilds" type="range" min="0" max="30" value="5" id="slide">
+<table aria-label="Supplier fees in the selected currency">
+<thead><tr><th scope="col">Fee</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead>
+<tbody>
+<tr><td>Setup once</td><td><input id="a0" type="number" min="0" max="1000000" step="0.01" required value="5000" aria-label="A setup"></td><td><input id="b0" type="number" min="0" max="1000000" step="0.01" required value="7200" aria-label="B setup"></td></tr>
+<tr><td>Prepare one</td><td><input id="a1" type="number" min="0" max="1000000" step="0.01" required value="280" aria-label="A prepare"></td><td><input id="b1" type="number" min="0" max="1000000" step="0.01" required value="260" aria-label="B prepare"></td></tr>
+<tr><td>Rebuild one</td><td><input id="a2" type="number" min="0" max="1000000" step="0.01" required value="940" aria-label="A rebuild"></td><td><input id="b2" type="number" min="0" max="1000000" step="0.01" required value="620" aria-label="B rebuild"></td></tr>
+</tbody></table>
+<div class="tools"><label>Currency <select id="currency"><option>USD</option><option>AUD</option><option>NZD</option><option>CAD</option></select></label><button id="reset">Reset example</button></div>
+<small>Labels only. Enter rates in one currency, excluding tax. Starting figures are fictional.</small>
+</section>
+<section class="dark" aria-live="polite" aria-atomic="true">
+<div class="tag" id="caption">Launch cost</div>
+<p id="problem" hidden>Check the highlighted fields. Enter 1–10,000 models and a whole number of rebuilds up to that total. Fees range from 0 to 1,000,000 with up to two decimal places.</p>
+<div id="result">
+<h2 id="decision"></h2>
+<div class="line">Quote A <strong id="totalA"></strong></div><div class="bar"><i id="barA"></i></div>
+<div class="line">Quote B <strong id="totalB"></strong></div><div class="bar"><i id="barB"></i></div>
+<small id="split"></small>
+<p class="result" id="switch"></p>
+<small id="difference"></small>
+</div>
+</section>
+</main>
+<h2>Before choosing a supplier</h2>
+<ol>
+<li>Count distinct shapes once. Group colour changes separately. Both quotes must cover the same designs, finishes, store integration and mobile checks.</li>
+<li>Ask each supplier to inspect the same three authorised examples. Include a clean model, an older export with missing parts and a product with drawings only. Ask for the reason behind each classification.</li>
+<li>Enter the full rebuild price including web preparation. Each file gets one charge. If suppliers classify files differently, run each count separately and keep that supplier’s total.</li>
+</ol>
+<p>Setup + models to prepare × preparation rate + models to rebuild × rebuild rate. This compares launch fees only. Check hosting, licences, usage charges and revisions separately.</p>
+<div class="line"><a href="https://nglabstudio.com/insights/3d-product-viewer-development-cost/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=studio_rebuild_20261222&amp;utm_content=worksheet#model-preparation">See the two chair examples and request an estimate ↗</a><button id="print">Print review</button></div>
+<footer><span>NGL Studio · North Growth Lab LLC</span><span>Calculations stay on this device. Reloading resets the example.</span></footer>
+<script>
+'use strict';
+// All rates and totals use integer cents.
+function compare(n,k,a,b){
+  const cost=(rates,r)=>rates[0]+(n-r)*rates[1]+r*rates[2];
+  const gap=r=>cost(a,r)-cost(b,r);
+  const start=gap(0),end=gap(n),step=gap(1)-start;
+  let threshold;
+  if(start===0 && end===0) threshold='Both quotes tie at every rebuild count.';
+  else if(start===0) threshold='At zero rebuilds the quotes tie. From one rebuild, '+(end<0?'A':'B')+' costs less.';
+  else {
+    const first=start<0?'A':'B', second=start<0?'B':'A';
+    if(Math.sign(start)===Math.sign(end)) threshold=first+' costs less for every possible count, from 0 to '+n+' rebuilds.';
+    else {
+      const r=Math.ceil(Math.abs(start)/Math.abs(step));
+      const label=r===1?'1 rebuild':r+' rebuilds';
+      if(gap(r)===0) threshold='The quotes tie at '+label+'. '+first+' costs less below that.'+(r<n?' Above it, '+second+' costs less.':'');
+      else threshold=first+' costs less through '+(r===1?'0 rebuilds':r===2?'1 rebuild':(r-1)+' rebuilds')+'. '+second+' costs less from '+label+'.';
+    }
+  }
+  return {A:cost(a,k),B:cost(b,k),threshold,step};
+}
+const el=id=>document.getElementById(id);
+const display=(id,value)=>{el(id).textContent=value};
+function update(event) {
+  const count=el('count'), redo=el('redo'), slide=el('slide');
+  if(count.validity.valid) slide.max=redo.max=count.valueAsNumber;
+  if(event?.target===slide) redo.value=slide.value;
+  if(redo.validity.valid) slide.value=redo.value;
+  const valid=[...document.querySelectorAll('input')].every(field=>field.validity.valid);
+  el('problem').hidden=valid;
+  el('result').hidden=!valid;
+  display('caption','Launch cost · '+el('currency').value);
+  if(!valid)return;
+  const n=count.valueAsNumber,k=redo.valueAsNumber;
+  const rates=key=>[0,1,2].map(i=>Math.round(el(key+i).valueAsNumber*100));
+  const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:el('currency').value,minimumFractionDigits:cents%100?2:0}).format(cents/100);
+  const {A,B,threshold,step}=compare(n,k,rates('a'),rates('b'));
+  display('decision',A===B?'Both quotes cost the same':(A<B?'A':'B')+' costs '+money(Math.abs(A-B))+' less');
+  for(const [key,cost] of [['A',A],['B',B]]){
+    display('total'+key,money(cost));
+    el('bar'+key).style.width=100*cost/Math.max(A,B,1)+'%';
+  }
+  display('split',(n-k)+' to prepare · '+k+' to rebuild · '+n+' total');
+  display('switch',threshold);
+  display('difference',step===0?'Each rebuild changes the two totals equally.':'Reclassifying one file from preparation to rebuild shifts the comparison by '+money(Math.abs(step))+' in favour of '+(step>0?'B':'A')+'.');
+}
+document.addEventListener('input',update);
+el('reset').onclick=()=>{
+  document.querySelectorAll('input').forEach(f=>f.value=f.defaultValue);
+  el('currency').selectedIndex=0;
+  update();
+};
+el('print').onclick=()=>window.print();
+update();
+</script>
+</html>

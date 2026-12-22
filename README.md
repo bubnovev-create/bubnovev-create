@@ -10,6 +10,8 @@ Three focused web brands operated by one company.
 
 ## Public resources
 
+[3D viewer model review](ngl-studio/model-review/README.md) includes an offline calculator for comparing two quotes when some product models need rebuilding.
+
 [Website redesign quote comparison](north-growth-lab/redesign-quotes/README.md) compares the same scope across two proposals, separates options and flags unpriced work.
 
 [3D viewer or video](ngl-studio/media-budget/README.md) estimates how much product media a shop transfers before and after a shopper opens it.
