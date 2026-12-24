@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What did the buyer choose? · NGL Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ed;color:#1a2524;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:clamp(16px,4vw,42px)}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{border-color:#c5c7bd;border-style:solid;border-width:0 0 1px;padding:14px 0}header{padding-top:0}
+small,.tag{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font:500 clamp(34px,5vw,56px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:24px 0 10px}h2{font-size:20px;letter-spacing:-.03em}
+.lede{max-width:66ch;color:#47524c}.choice{display:flex;flex-wrap:wrap;gap:7px;margin:21px 0 14px}
+button,a{color:#133e3a}button{background:#fffefa;cursor:pointer;border:1px solid #929b91;border-radius:8px;padding:11px 14px;font:600 14px/1.4 system-ui;min-height:44px;text-align:left}
+button[aria-pressed=true],button.primary{background:#16433c;color:white;border-color:#16433c}
+button:focus-visible,a:focus-visible{outline:3px solid #1e65d0;outline-offset:3px}
+button:hover{border-color:#16433c;box-shadow:0 0 0 1px #16433c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fffefa;border-radius:14px;border:1px solid #dadbd2;overflow:hidden}
+.visual{position:relative;background:linear-gradient(110deg,#eae8df,#d1d4c9);padding:12px 0}
+.visual span{position:absolute;top:15px;left:16px}svg{display:block;width:100%;height:166px}
+.desc{padding:18px}.dark{color:#16433c}.big{font:500 33px Georgia,serif;letter-spacing:-.035em}
+.muted{color:#586159;font-size:14px}.desc p{margin-top:4px}.desc button{margin-top:12px}
+#decision{background:#dbe9df;color:#103f34;border-left:4px solid currentColor;padding:14px 16px;border-radius:6px;margin-top:14px}
+#decision[data-review=true]{background:#fbe8d3;color:#703609}
+#detail{margin-top:4px}#history{padding:17px 0;display:grid;gap:7px}#history p{border-bottom:1px solid #d8d8cd;padding-bottom:9px;font-size:15px}
+footer{border-width:1px 0 0;margin-top:15px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.visual{padding:0}svg{height:116px}.visual span{top:11px;left:12px}.desc{padding:12px 14px}.choice button{flex:1 1 auto;padding:9px 11px}h1{margin-top:16px}.big{font-size:29px}}
+@media print{button,footer,.choice{display:none}body{background:#fff}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
+</style>
+<main>
+<header><b>NGL Studio</b><small>Product brief &nbsp; / &nbsp; 01</small></header>
+<h1>What did the buyer choose?</h1>
+<p class="lede">A shop saves an estimate for four brass lamps. Reopen it under a new price or after brass leaves the range. Compare the buyer’s copy with the record sales keeps.</p>
+<noscript><p>Enable JavaScript for the offline exercise. Four lamps at $180 total $720. If the unit price rises to $195, a new estimate is $780. Keep the original request available.</p></noscript>
+<div class="choice" role="group" aria-label="Reopen the same saved request under different conditions">
+<button type="button" data-step="same" aria-pressed="true">1 · Same price</button>
+<button type="button" data-step="rise" aria-pressed="false">2 · Price rises</button>
+<button type="button" data-step="retire" aria-pressed="false">3 · Brass retires</button>
+</div>
+<div class="grid">
+<article class="card"><div class="visual"><span class="tag">Saved</span><div id="before"></div></div>
+<div class="desc"><h2>Arc 40 · Brushed brass</h2><p class="muted">ARC40-BR · Catalogue 07</p><div class="line"><span>4 × $180</span><b class="big">$720</b></div></div></article>
+<article class="card"><div class="visual"><span class="tag">Reopened</span><div id="after"></div></div>
+<div class="desc"><h2 id="name"></h2><p id="code" class="muted"></p>
+<div class="line"><span id="units"></span><b class="big" id="total"></b></div>
+<button id="alternative" hidden>Try ink black</button> <button id="save" class="primary" hidden>Save revision 2</button></div></article>
+</div>
+<div aria-live="polite" aria-atomic="true"><section id="decision"><h2 id="status"></h2><p id="detail"></p></section>
+<section id="history"><h2>What sales sees</h2><p id="original"></p><p id="revision" hidden></p></section></div>
+<div class="line"><button id="reset">Restart example</button><button id="export">Download review notes</button></div>
+<footer><p>Illustrative USD estimates · No data is sent or stored.<br>Each scenario starts with the same original request.</p>
+<a href="https://nglabstudio.com/interactive-website-development/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=studio_saved_demo_20261224#scope">Scope a product website ↗</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const product = (finish, sku, unit, catalogue) => Object.freeze({finish,sku,unit,catalogue,qty:4})
+const original = product('Brushed brass','ARC40-BR',180,'07')
+const priceChange = product('Brushed brass','ARC40-BR',195,'08')
+const retired = product('Brushed brass','ARC40-BR',null,'09')
+const substitute = product('Ink black','ARC40-BK',170,'09')
+const states = {same:original,rise:priceChange,retire:retired}
+let step = 'same', current = original, saved = null
+function lamp(where,black){
+ const color = black ? ['#141a22','#535960','#282c30','#0d1216'] : ['#825120','#f9dda2','#c4914b','#855220']
+ const id = 'metal'+where
+ byId(where).innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true"><defs>
+ <linearGradient id="${id}">${color.map((c,i)=>'<stop offset="'+(i/3)+'" stop-color="'+c+'"/>').join('')}</linearGradient>
+ <radialGradient id="floor${id}"><stop stop-color="#282018" stop-opacity=".28"/><stop offset="1" stop-color="#282018" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="171" cy="164" rx="105" ry="10" fill="url(#floor${id})"/>
+ <g fill="url(#${id})"><path d="M112 157Q160 143 208 157V162Q160 169 112 162Z"/>
+ <rect x="154" y="61" width="12" height="94" rx="4"/>
+ <path d="M81 88a79 74 0 0 1 158 0Z"/></g>
+ <ellipse cx="160" cy="88" rx="79" ry="5" fill="#645343"/><ellipse cx="160" cy="88" rx="74" ry="3" fill="#ffedc3"/>
+ <path d="M154 92h12v8l-12 3z" opacity=".25"/></svg>`
+}
+const record = (rev,p) => 'Request L42 · Rev '+rev+' · '+p.sku+' · '+p.finish+' · '+p.qty+' × $'+p.unit+' = $'+p.qty*p.unit+' USD · Catalogue '+p.catalogue
+const show = (key,value)=>{byId(key).textContent=value}
+function render(){
+ const unavailable = current.unit === null
+ const changed = current !== original && !unavailable
+ const black = current === substitute
+ document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.step===step)))
+ lamp('after',black)
+ show('name','Arc 40 · '+current.finish)
+ show('code',current.sku+' · Catalogue '+current.catalogue)
+ show('units',unavailable?'Finish unavailable':current.qty+' × $'+current.unit)
+ show('total',unavailable?'—':'$'+current.qty*current.unit)
+ byId('save').hidden = !changed || !!saved
+ byId('alternative').hidden = !unavailable
+ byId('revision').hidden = !saved
+ show('revision',saved?record(2,saved):'')
+ const delta=(current.unit-original.unit)*original.qty
+ const diff = '$'+Math.abs(delta)+(delta<0?' less':' more')+' for four.'
+ byId('decision').dataset.review=String(!saved && current!==original)
+ show('status',saved?'Revision 2 saved':unavailable?'Ask the buyer to choose again':changed?diff:'Same product, same price')
+ show('detail',saved?diff+' Sales can compare both records. No order was placed.':unavailable?'Keep brass in the original request. Offer another finish only if the buyer chooses it.':changed?(black?'The SKU has changed. ':'The SKU still matches. ')+'Review the new total before saving a second record.':'The original estimate still matches the catalogue. One record is enough.')
+}
+function restart(key){step=key;current=states[key];saved=null;render()}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>restart(b.dataset.step))
+byId('alternative').onclick=()=>{current=substitute;render();byId('save').focus()}
+byId('save').onclick=()=>{if(current===priceChange || current===substitute) saved=current;render();byId('export').focus()}
+byId('reset').onclick=()=>restart('same')
+byId('export').onclick=()=>{
+ const notes=['NGL Studio | Fictional lamp estimate in USD','Scenario: '+document.querySelector('[aria-pressed="true"]').textContent,record(1,original),
+ 'Reopened: '+['name','code','units','total'].map(id=>byId(id).textContent).join(' | '),
+ byId('status').textContent,byId('detail').textContent,saved?record(2,saved):'No revision saved.',
+ '', 'Supplier review','[ ] The original SKU, finish, unit price, quantity and catalogue survive.',
+ '[ ] A price change shows the difference before a new revision is saved.',
+ '[ ] Retired finishes require a new choice. No automatic substitution.',
+ '[ ] Sales can read both revisions. Check the record with the viewer disabled.',
+ 'Ask for separate estimates for an extra finish, new geometry and the quote rules.'].join('\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([notes],{type:'text/plain;charset=utf-8'}))
+ a.download='lamp-'+step+'-review.txt'
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+lamp('before',false);show('original',record(1,original));render()
+</script>
+</html>

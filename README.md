@@ -10,6 +10,8 @@ Three focused web brands operated by one company.
 
 ## Public resources
 
+[Saved product estimates](ngl-studio/saved-quote/README.md) lets buyers reopen a lamp estimate after a price change or a discontinued finish and compare both sales records offline.
+
 [3D viewer model review](ngl-studio/model-review/README.md) includes an offline calculator for comparing two quotes when some product models need rebuilding.
 
 [Website redesign quote comparison](north-growth-lab/redesign-quotes/README.md) compares the same scope across two proposals, separates options and flags unpriced work.
