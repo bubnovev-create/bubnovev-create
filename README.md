@@ -10,6 +10,8 @@ Three focused web brands operated by one company.
 
 ## Public resources
 
+[Website redesign review planner](north-growth-lab/review-window/README.md) checks whether your team can approve incoming drafts before the content freeze. Try two calendars with the same number of meetings.
+
 [Saved product estimates](ngl-studio/saved-quote/README.md) lets buyers reopen a lamp estimate after a price change or a discontinued finish and compare both sales records offline.
 
 [3D viewer model review](ngl-studio/model-review/README.md) includes an offline calculator for comparing two quotes when some product models need rebuilding.

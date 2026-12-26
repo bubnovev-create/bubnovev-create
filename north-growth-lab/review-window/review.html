@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Website redesign review planner · North Growth Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f7;color:#122139;font:1rem/1.47 system-ui,sans-serif}
+main{width:min(995px,94%);margin:2.6rem auto}
+small{font-size:.83rem;color:#43536a}
+header>strong,.label{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750}
+header>strong{color:#1e4cb9}h1{font-size:clamp(1.9rem,5vw,3.25rem);line-height:1.07;letter-spacing:-.045em;margin:.65rem 0}h2{font-size:1.18rem;margin:0 0 .7rem}
+p{margin:.5rem 0 1rem;max-width:70ch}
+section,.results{border:1px solid #d2dce8;border-radius:16px;background:white;padding:clamp(.85rem,2.6vw,1.55rem)}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;margin:1.3rem 0}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.7rem;margin-bottom:1rem}
+label,th{font-size:.89rem;font-weight:650}input,button{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+input{width:100%;min-width:0;background:#f6f9ff;border:1px solid #8195ae;display:block;text-align:center;font-size:1.05rem;font-weight:600;padding:.25rem;margin:.2rem 0}
+input[aria-invalid=true]{border:2px solid #ac312c;background:#fff4ed}
+button{cursor:pointer;background:#164dc2;color:white;border:1px solid transparent;font-weight:600;padding:.5rem .85rem;font-size:.9rem}
+button+button{background:white;color:#1841a0;border-color:#8296ba}
+:focus-visible{outline:3px solid #e58a00;outline-offset:2px}
+.buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.1rem 0 .5rem}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:.38rem .25rem;line-height:1.25;overflow-wrap:anywhere}
+tr+tr{border-top:1px solid #d2dce8}th:first-child{width:19%;text-align:left}
+.results{background:#10244b;color:#fff;border:none;align-self:start}
+.results h2{font-size:clamp(1.65rem,3.1vw,2.15rem);letter-spacing:-.03em;line-height:1.13;margin:.7rem 0}
+.results .label{color:#9ee7df}.results p{color:#dae6ff}
+.results td,.results th{padding-block:.78rem}.results th{font-size:.8rem}.results td:last-child{font-weight:bold;color:#a4f7e2}
+.results tr+tr{border-color:#3a4e78}.results table{margin:1.35rem 0}
+footer{padding:1rem .2rem;max-width:79ch}a{color:#1646b5}
+@media(max-width:780px){main{margin-top:1.2rem}.layout{grid-template-columns:1fr}.controls{align-items:end}.layout>*{min-width:0}.results th{font-size:.77rem}}
+@media print{body{background:white}button{display:none}.results,.results p,.results .label,.results td:last-child{background:white;color:#122139}.layout{display:block}section,.results{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header><strong>North Growth Lab &nbsp; / &nbsp; Redesign planning</strong>
+<h1>Can we sign off in four weeks?</h1>
+<p>Bring the draft schedule and the reviewer’s calendar. Check which pages will still be waiting at the content freeze.</p></header>
+<noscript>This local worksheet requires JavaScript for live calculations. The README gives a worked example.</noscript>
+<div class="layout">
+<section aria-labelledby="plan"><h2 id="plan">Plan the review window</h2>
+<p>Start with this fictional swim school, or enter your own numbers. Count each new page once, in the week it will be ready for review.</p>
+<fieldset aria-describedby="limits">
+<div class="controls">
+<label>Total pages in scope<input type="number" min="1" max="10000" required id="scope" value="24"></label>
+<label>Pages per session<input type="number" min="1" max="10000" required id="rate" value="3"></label></div>
+<table aria-label="Planned weekly deliveries and review capacity"><thead><tr><th scope="col">Week</th><th scope="col">New drafts</th><th scope="col">Review sessions</th></tr></thead>
+<tbody id="weeks"></tbody></table>
+<small id="limits">Use whole numbers up to 10,000. Zero is allowed for weekly entries. Count only sessions after that week’s delivery.</small>
+</fieldset>
+<div class="buttons"><button type="button" id="miss">Try a lost week</button><button type="button" id="reset">Reset example</button></div>
+<small>Both buttons replace all inputs with sample values.</small>
+</section>
+<div class="results">
+<div class="label">At the end of week 4</div>
+<div role="status" aria-live="polite" aria-atomic="true"><h2 id="result"></h2><p id="action"></p></div>
+<table aria-label="Weekly progress in pages" id="progress"><thead><tr><th scope="col">Week</th><th scope="col">Signed off</th><th scope="col">Waiting</th><th scope="col">Missing</th></tr></thead><tbody id="detail"></tbody></table>
+<p id="capacity"></p>
+<strong>Before you promise a date</strong>
+<p>Give each remaining page an owner. If one person must sign off a particular section, run it separately with that person’s available sessions.</p>
+</div></div>
+<footer><strong>How to read this</strong>
+<p>Signed off counts approvals that week. Waiting counts drafts still in the review queue. Missing counts pages that have yet to arrive.</p>
+<p>Each session clears up to the stated number of ready pages. Unused slots expire every week. The calculation assumes one review pass and no rework. It excludes development, QA and release time.</p>
+<p>Runs locally. No saved inputs, tracking scripts or network calls. Print the result to bring it to a planning meeting.</p>
+<small>North Growth Lab · North Growth Lab LLC</small></footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function forecast(scope,rate,drafts,sessions){
+ let pending=0,remaining=scope,unused=0;
+ const rows=drafts.map((d,i)=>{
+   remaining-=d;
+   pending+=d;
+   const available=rate*sessions[i];
+   const signed=Math.min(pending,available);
+   pending-=signed;
+   unused+=available-signed;
+   return {signed,pending,remaining};
+ });
+ return {rows,pending,remaining,unused,extra:Math.ceil(pending/rate)};
+}
+const qty=(n,word)=>n+' '+word+(n===1?'':'s');
+function update(){
+ const inputs=Array.from(document.querySelectorAll('input'));
+ for(const field of inputs)field.setAttribute('aria-invalid',String(!field.validity.valid));
+ const invalid=inputs.find(f=>!f.validity.valid);
+ const [scope,rate]=inputs.map(f=>f.valueAsNumber);
+ const drafts=[1,2,3,4].map(i=>el('d'+i).valueAsNumber);
+ const sessions=[1,2,3,4].map(i=>el('s'+i).valueAsNumber);
+ const excess=drafts.reduce((s,n)=>s+n,0)-scope;
+ el('detail').replaceChildren();
+ el('capacity').textContent='';
+ el('progress').hidden=true;
+ if(invalid||excess>0){
+   el('result').textContent='Check the plan';
+   el('action').textContent=invalid?'Check '+(invalid.getAttribute('aria-label')||invalid.labels[0].textContent)+'. Enter a whole number from '+invalid.min+' to 10,000.':'Drafts exceed the scope by '+qty(excess,'page')+'. Check for pages counted twice.';
+   return;
+ }
+ const {rows,remaining,pending,unused,extra}=forecast(scope,rate,drafts,sessions);
+ el('progress').hidden=false;
+ for(const [i,row] of rows.entries()){
+   const tr=el('detail').insertRow();
+   const th=document.createElement('th');th.scope='row';th.textContent=i+1;tr.append(th);
+   for(const n of [row.signed,row.pending,row.remaining])tr.insertCell().textContent=n;
+ }
+ const open=remaining+pending;
+ el('result').textContent=open?qty(open,'page')+' still open':scope===1?'One page signed off':'All '+qty(scope,'page')+' signed off';
+ const advice=[];
+ if(remaining)advice.push('Get delivery dates for '+qty(remaining,'missing draft')+'. Reserve review time after delivery.');
+ if(pending)advice.push('For the '+qty(pending,'ready page')+' still waiting, add '+qty(extra,'session')+' after the final delivery or agree which pages can wait.');
+ if(!open)advice.push('The review fits. Confirm who will check the live pages and how much time QA needs.');
+ el('action').textContent=advice.join(' ');
+ el('capacity').textContent=qty(unused,'review slot')+' unused across the four weeks. Early capacity cannot clear drafts delivered later.';
+}
+function sample(lost){
+ el('scope').value=24;el('rate').value=3;
+ for(let i=1;i<=4;i++){el('d'+i).value=6;el('s'+i).value=lost&&i===2?0:2}
+ update();
+}
+for(let i=1;i<=4;i++){
+ const row=el('weeks').insertRow(),th=document.createElement('th');th.scope='row';th.textContent=i;row.append(th);
+ for(const [key,label] of [['d','new drafts'],['s','review sessions']]){
+   const input=document.createElement('input');input.id=key+i;input.type='number';input.min='0';input.max='10000';input.required=true;
+   input.setAttribute('aria-label','Week '+i+' '+label);
+   row.insertCell().appendChild(input);
+ }
+}
+document.addEventListener('input',update);
+el('miss').addEventListener('click',()=>sample(true));
+el('reset').addEventListener('click',()=>sample(false));
+sample(false);
+</script></body></html>
