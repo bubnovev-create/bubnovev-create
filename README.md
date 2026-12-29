@@ -10,6 +10,10 @@ Three focused web brands operated by one company.
 
 ## Public resources
 
+[Which printed URLs could a redesign lose?](north-growth-lab/migration-coverage/README.md) compares a proposed URL map with previous traffic and printed commitments. A six-row exercise shows how 100% traffic coverage can hide a missing warranty path.
+
+[3D viewer finishes and renewal costs](ngl-studio/finish-costs/README.md) compares the same chair across twelve pricing scenarios. Change a monthly fee and see which proposal costs less over two years.
+
 [Website redesign review planner](north-growth-lab/review-window/README.md) checks whether your team can approve incoming drafts before the content freeze. Try two calendars with the same number of meetings.
 
 [Saved product estimates](ngl-studio/saved-quote/README.md) lets buyers reopen a lamp estimate after a price change or a discontinued finish and compare both sales records offline.
