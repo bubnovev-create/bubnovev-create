@@ -1,0 +1,7 @@
+old_path,visits,mandatory,approved_path,planned_path
+/service,480,yes,/repairs,/repairs
+/boilers,270,no,/heating/boilers,/heating/boilers
+/about-us,150,no,/about,/about
+/summer,70,no,/maintenance,/
+/parts,30,no,/parts/request,
+/warranty-card,0,yes,/warranty/register,
