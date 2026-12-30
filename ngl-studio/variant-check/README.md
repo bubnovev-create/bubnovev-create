@@ -26,6 +26,21 @@ Run `python3 check.py catalog.csv corrected.csv` for the [matching example](corr
 3. For each step, put the intended SKU in `selected`. Capture actual model and finish identifiers from the staging viewer's debug labels, the image shown with 3D unavailable, the visible width and the SKU returned in the cart. If a value is unavailable, use `UNKNOWN`. Never copy missing observations from the expected sheet.
 4. Run the [checker](check.py) locally. Keep a screen recording beside the CSV. It compares exact text and flags every expected SKU with no observation. A pass cannot establish image accuracy, rendering speed or whether every possible transition was attempted. Check those separately.
 
+## What happens if the phone rotates during a size change?
+
+Start from the ink lamp at 600 mm. Switch to 900 mm and rotate the phone before the new model finishes loading. On the same staging page, repeat with the 3D layer unavailable. Can a shopper still read the size and order the correct lamp from the fallback view?
+
+In a copy of [corrected.csv](corrected.csv) named `rotation.csv`, append these fictional observations.
+
+```csv
+rotate,L90-I,L90,ink,90-ink.webp,900,L60-I
+fallback,L90-I,L90,ink,90-ink.webp,900,L90-I
+```
+
+Run `python3 check.py catalog.csv rotation.csv`. Both rows describe the right lamp on screen. Only the first puts the smaller model in the cart. A passing fallback row cannot cancel out that failure.
+
+For an actual mobile acceptance test, record the first moment the purchase button becomes available. If the button is intentionally disabled during the change, wait for it to become available before recording the cart line. A blocked action and a wrong item require different fixes. Use the [mobile 3D acceptance guide](https://nglabstudio.com/insights/mobile-3d-website-acceptance/?utm_source=github&utm_medium=referral&utm_campaign=studio_rotate_cart_20261230) to agree what a customer should be able to do without the scene.
+
 ## Put this in the quote
 
 > Please price the initial three-SKU walkthrough, fallback images and cart verification separately from the cost of adding another finish. Identify who maintains the mapping after launch and include one repeat run after a catalogue update.
