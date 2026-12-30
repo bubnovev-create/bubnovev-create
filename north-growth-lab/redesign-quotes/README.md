@@ -30,6 +30,24 @@ python3 test_compare.py  # if you also downloaded the tests
 
 Try deleting the zero for B's archive move. The calculator will identify the outstanding item and withhold the comparison. A spreadsheet cannot tell you whether both suppliers agreed to move the same archive. Keep the written scope beside your numbers.
 
+## How many archived pages would change the decision?
+
+Suppose you count 32 articles before signing. In this version of the exercise A covers all 32. B includes the first 20 and charges $30 for each additional article. Ask both suppliers to count the same pages, including any that need tables rebuilt by hand.
+
+| Articles to move | Extra charge from B | First year with B | Difference from A |
+|---:|---:|---:|---|
+| 28 | $240 | $6,660 | B costs $30 less |
+| 29 | $270 | $6,690 | Equal |
+| 32 | $360 | $6,780 | A costs $90 less |
+
+Nine extra articles use up B's $270 advantage. The tenth changes the decision. In a copy of [quotes.csv](quotes.csv), append `Archive above allowance,required,once,0,360` and run `python3 compare.py mine.csv` without extras. Keep the original migration row.
+
+For a real website redesign estimate, ask each bidder to complete this sentence.
+
+> We counted ___ pages on ___, including ___. Moving the first ___ costs ___. Each additional page costs ___, unless it needs ___.
+
+Then take the revised total into the [small business website redesign cost guide](https://www.northgrowthlab.com/insights/website-redesign-cost-small-business?utm_source=github&utm_medium=referral&utm_campaign=ngl_archive_allowance_20261230) to check how many additional jobs would cover it.
+
 ## Take the comparison into a review
 
 For each line, write the person responsible, what you will inspect and what happens if it fails. For a migration, try the [old bookmark handover exercise](../redesign-handover/README.md). For a discussion of the actual pages and integrations, see [North Growth Lab's website redesign service](https://www.northgrowthlab.com/website-redesign-services?utm_source=github&utm_medium=referral&utm_campaign=ngl_scope_comparison_20261221&utm_content=first_year).
